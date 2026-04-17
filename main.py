@@ -4,6 +4,7 @@ import asyncio
 from typing import Dict
 
 from fastapi import FastAPI, Depends, HTTPException, Request, Security, status
+from fastapi.responses import RedirectResponse
 from fastapi.security.api_key import APIKeyHeader
 from pydantic import BaseModel
 import uvicorn
@@ -55,6 +56,11 @@ app = FastAPI(
     description="Analyzes market data and returns trade opportunity insights",
     version="1.0.0"
 )
+
+@app.get("/", include_in_schema=False)
+async def root():
+    """Redirect root access directly to interactive documentation"""
+    return RedirectResponse(url="/docs")
 
 # -------------------------
 # Rate Limiting
